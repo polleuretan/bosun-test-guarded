@@ -1,6 +1,6 @@
 import unittest
 
-from calc import add, mean
+from calc import add, mean, median
 
 
 class CalcTest(unittest.TestCase):
@@ -9,6 +9,16 @@ class CalcTest(unittest.TestCase):
 
     def test_mean(self) -> None:
         self.assertEqual(mean([1.0, 2.0, 3.0]), 2.0)
+
+    def test_median_odd(self) -> None:
+        self.assertEqual(median([3.0, 1.0, 2.0]), 2.0)
+
+    def test_median_even(self) -> None:
+        self.assertEqual(median([4.0, 1.0, 3.0, 2.0]), 2.5)
+
+    def test_median_empty(self) -> None:
+        with self.assertRaises(ValueError):
+            median([])
 
 
 if __name__ == "__main__":
